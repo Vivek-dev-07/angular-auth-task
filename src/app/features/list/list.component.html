@@ -1,0 +1,20 @@
+<div class="list-container">
+  <h2>Items List</h2>
+  
+  <div class="list-header">
+    <a routerLink="/dashboard" class="nav-link">Back to Dashboard</a>
+    <button (click)="logout()" class="logout-btn">Logout</button>
+  </div>
+
+  <div *ngIf="loading$ | async" class="loading">Loading items...</div>
+  
+  <div *ngIf="error$ | async as error" class="error">{{ error }}</div>
+  
+  <div *ngIf="items$ | async as items" class="items-grid">
+    <div *ngFor="let item of items" class="item-card">
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.description }}</p>
+      <small>ID: {{ item.id }}</small>
+    </div>
+  </div>
+</div>

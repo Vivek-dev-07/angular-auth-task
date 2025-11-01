@@ -1,0 +1,9 @@
+<div class="dashboard-container">
+  <h2>Welcome to Dashboard</h2>
+  <p *ngIf="userEmail">Hello, {{ userEmail }}!</p>
+  
+  <nav class="dashboard-nav">
+    <a routerLink="/list" class="nav-link">Go to List Page</a>
+    <button (click)="logout()" class="logout-btn">Logout</button>
+  </nav>
+</div>
